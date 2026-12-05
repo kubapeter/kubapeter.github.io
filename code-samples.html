@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Small HTML, CSS, and JavaScript examples from Péter Kuba's portfolio.">
+    <title>Code Samples — Péter Kuba</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="site-name" href="index.html" aria-label="Péter Kuba home">PK<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="menu-toggle-label">Menu</span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="technologies.html">Technologies</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="code-samples.html" aria-current="page">Code samples</a>
+            <a href="experience.html">Experience</a>
+            <a href="projects.html">Projects</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
+    </header>
+    <main id="main" class="page-width">
+        <section class="page-intro">
+            <p class="eyebrow">03 / In practice</p>
+            <h1>Code samples</h1>
+            <p class="lead">Small examples of the web fundamentals used throughout this portfolio.</p>
+        </section>
+        <section class="sample-list" aria-label="Code examples">
+            <article class="sample-card">
+                <div>
+                    <p class="eyebrow">01 / HTML</p>
+                    <h2>Meaningful page structure</h2>
+                    <p>Use landmarks to describe the shape of a page and make its main content easy to find.</p>
+                </div>
+                <pre><code>&lt;main id="main"&gt;
+  &lt;section aria-labelledby="projects-title"&gt;
+    &lt;h1 id="projects-title"&gt;Projects&lt;/h1&gt;
+    &lt;p&gt;A selection of things I have built.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+            </article>
+            <article class="sample-card">
+                <div>
+                    <p class="eyebrow">02 / CSS</p>
+                    <h2>Responsive card layout</h2>
+                    <p>Let the grid fit as many cards as the available space allows, with a sensible minimum width.</p>
+                </div>
+                <pre><code>.card-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}</code></pre>
+            </article>
+            <article class="sample-card">
+                <div>
+                    <p class="eyebrow">03 / JavaScript</p>
+                    <h2>Accessible menu toggle</h2>
+                    <p>Keep the button’s accessible state in sync with the menu when the user opens or closes it.</p>
+                </div>
+                <pre><code>menuButton.addEventListener("click", () =&gt; {
+  const isExpanded =
+    menuButton.getAttribute("aria-expanded") === "true";
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(!isExpanded)
+  );
+  menu.classList.toggle("is-open", !isExpanded);
+});</code></pre>
+            </article>
+        </section>
+        <a class="back-link" href="index.html">← Back to home</a>
+    </main>
+    <footer class="site-footer page-width">
+        <p>Built with precision.</p>
+        <div class="footer-links">
+            <a href="https://github.com/kubapeter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/péter-kuba-0013b52b7" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="copyright">© <span data-current-year>2026</span> Péter Kuba</p>
+    </footer>
+</body>
+</html>

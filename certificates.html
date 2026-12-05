@@ -1,63 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificates - Péter Kuba</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Verified certificates and credentials for Péter Kuba.">
+    <title>Certificates — Péter Kuba</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-
-    <header>
-        <h1>Péter Kuba</h1>
-        <p>Certificates & Credentials</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="site-name" href="index.html" aria-label="Péter Kuba home">PK<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="menu-toggle-label">Menu</span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="technologies.html">Technologies</a>
+            <a href="certificates.html" aria-current="page">Certificates</a>
+            <a href="code-samples.html">Code samples</a>
+            <a href="experience.html">Experience</a>
+            <a href="projects.html">Projects</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
     </header>
-
-    <section class="about">
-        <h2>My Certificates</h2>
-        <p>
-            I'm committed to continuous learning and professional development.
-            Here are my certifications from leading online platforms.
-        </p>
-    </section>
-
-    <section class="professional-details">
-        <h2>Coursera Certificates</h2>
-        <div id="coursera-certificates" class="certificates-list">
-            <p style="text-align: center; color: #999;">Loading certificates...</p>
+    <main id="main" class="page-width">
+        <section class="page-intro">
+            <p class="eyebrow">02 / Learning</p>
+            <h1>Certificates</h1>
+            <p class="lead">A record of completed courses and verified credentials.</p>
+        </section>
+        <section class="detail-grid" aria-label="Certificates">
+            <article class="detail-card">
+                <p class="eyebrow">Coursera Specialization</p>
+                <h2>Statistical Analysis with R for Public Health</h2>
+                <p>Issued by Imperial College London · Completed August 2026</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="https://www.coursera.org/account/accomplishments/specialization/936ACR6A8FBF" target="_blank" rel="noopener noreferrer">View digital certificate <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://www.coursera.org/organizations/university-of-szeged/specializations/statistical-analysis-r-public-health" target="_blank" rel="noopener noreferrer">View specialization <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </section>
+        <a class="back-link" href="index.html">← Back to home</a>
+    </main>
+    <footer class="site-footer page-width">
+        <p>Built with precision.</p>
+        <div class="footer-links">
+            <a href="https://github.com/kubapeter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/péter-kuba-0013b52b7" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-    </section>
-
-    <section class="professional-details">
-        <h2>HackerRank Certificates</h2>
-        <div class="certificates-list">
-            <div class="certificate-card">
-                <h3>Certificate Name</h3>
-                <p><strong>Platform:</strong> HackerRank</p>
-                <p><strong>Skill:</strong> [Skill/Language]</p>
-                <p><strong>Completion Date:</strong> [Date]</p>
-                <a href="#" target="_blank">View Certificate</a>
-            </div>
-            <!-- Add more HackerRank certificates as needed -->
-        </div>
-    </section>
-
-    <section>
-        <p style="text-align: center; margin-top: 40px;">
-            <a href="index.html" style="color: #0078ff; text-decoration: none;">← Back to Portfolio</a>
-        </p>
-    </section>
-
-    <footer>
-        <p>Connect with me:</p>
-        <p>
-            <a href="https://github.com/kubapeter" target="_blank">GitHub</a> •
-            <a href="https://www.linkedin.com/in/péter-kuba-0013b52b7" target="_blank">LinkedIn</a>
-        </p>
+        <p class="copyright">© <span data-current-year>2026</span> Péter Kuba</p>
     </footer>
-
-    <script src="js/config.js"></script> <!-- config.js now handles environment detection -->
-    <script src="js/certificates.js"></script>
-
 </body>
 </html>

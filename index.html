@@ -1,78 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Software Developer Portfolio</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The portfolio of Péter Kuba, a software developer interested in web development, data science, and human factors.">
+    <title>Péter Kuba — Software Developer</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-
-    <header>
-        <h1>Péter Kuba</h1>
-        <p>Software Developer • Psychologist • Mathematician</p>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="site-name" href="index.html" aria-label="Péter Kuba home">PK<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="menu-toggle-label">Menu</span>
+            <span class="menu-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="technologies.html">Technologies</a>
+            <a href="experience.html">Experience</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="code-samples.html">Code samples</a>
+            <a href="projects.html">Projects</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Dark mode</button>
     </header>
 
-    <section class="about">
-        <h2>About Me</h2>
-        <p>
-            I'm a software developer who enjoys building clean, efficient solutions.
-            My interests include web development, data science, machine learning, and
-            human factors in programming. I am a passionate learner.
-        </p>
-    </section>
-
-    <section class="professional-details">
-        <h2>Professional Details </h2>
-
-        <div class="grid-with-tiles">
-
-            <div class="grid_tile">
-                <h3>Technologies</h3>
-                <p>Languages, packages, etc</p>
-                <a href="#" target="_blank">View Details</a>
+    <main id="main">
+        <section class="hero page-width" aria-labelledby="intro-title">
+            <p class="eyebrow">Portfolio · Péter Kuba</p>
+            <h1 id="intro-title">Hello, I’m Péter.<br><span>I build for the web.</span></h1>
+            <p class="hero-copy">
+                I’m a software developer with interests in web development, data science,
+                machine learning, and the human factors behind good software.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="experience.html">A little about my background</a>
             </div>
+            <p class="hero-note">Software · Mathematics · Psychology</p>
+        </section>
 
-            <div class="grid_tile">
-                <h3>Certificates</h3>
-                <p>Take a look at my digital certificates</p>
-                <a href="certificates.html">View Certs</a>
+        <section class="section page-width" aria-labelledby="discover-title">
+            <div class="section-heading">
+                <p class="eyebrow">Take a look around</p>
+                <h2 id="discover-title">A little more about my work</h2>
             </div>
-
-            <div class="grid_tile">
-                <h3>Code Samples</h3>
-                <p>Take a look at samples of my codes</p>
-                <a href="#" target="_blank">View Code</a>
+            <div class="card-grid">
+                <a class="content-card" href="technologies.html">
+                    <span class="card-number">01</span>
+                    <h3>Technologies</h3>
+                    <p>The web foundations and tools I use to build for the browser.</p>
+                    <span class="card-link">Explore technologies <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="content-card" href="experience.html">
+                    <span class="card-number">02</span>
+                    <h3>Experience</h3>
+                    <p>Professional background and the perspective I bring to software.</p>
+                    <span class="card-link">See experience <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="content-card" href="certificates.html">
+                    <span class="card-number">03</span>
+                    <h3>Certificates</h3>
+                    <p>A home for verified credentials and ongoing learning.</p>
+                    <span class="card-link">View certificates <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="content-card" href="code-samples.html">
+                    <span class="card-number">04</span>
+                    <h3>Code samples</h3>
+                    <p>Because a well-written class is worth a thousand words.</p>
+                    <span class="card-link">Browse code <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="content-card" href="projects.html">
+                    <span class="card-number">05</span>
+                    <h3>Projects</h3>
+                    <p>Things I’ve made and the ideas behind them.</p>
+                    <span class="card-link">See projects <span aria-hidden="true">→</span></span>
+                </a>
             </div>
+        </section>
+    </main>
 
-            <div class="grid_tile">
-                <h3>Experience</h3>
-                <p>Details of my work experience</p>
-                <a href="#" target="_blank">View Work History</a>
-            </div>
-
-            <div class="grid_tile">
-                <h3>Project</h3>
-                <p>Take a look at one of my projects</p>
-                <a href="#" target="_blank">View Project</a>
-            </div>
-
-            <div class="grid_tile">
-                <h3>API & Database Settings</h3>
-                <p>Configure backend URL and database selection</p>
-                <a href="api-settings.html">Configure Settings</a>
-            </div>
-
+    <footer class="site-footer page-width">
+        <p>Built with precision.</p>
+        <div class="footer-links">
+            <a href="https://github.com/kubapeter" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/péter-kuba-0013b52b7" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
-    </section>
-
-    <footer>
-        <p>Connect with me:</p>
-        <p>
-            <a href="https://github.com/kubapeter" target="_blank">GitHub</a> •
-            <a href="https://www.linkedin.com/in/péter-kuba-0013b52b7" target="_blank">LinkedIn</a>
-        </p>
+        <p class="copyright">© <span data-current-year>2026</span> Péter Kuba</p>
     </footer>
-
 </body>
 </html>
