@@ -43,12 +43,11 @@
                 </div>
             </article>
         </section>
-        <section class="section page-width">
-            <div class="detail-card">
-                <p>Certification from REST API</p>
-                <p id="certificates-status" class="certificates-status">Enable JavaScript to load the latest release.</p>
-                <button class="theme-toggle certificates-retry" type="button" id="certificates-retry" hidden>Try again</button>
-            </div>
+        <section class="section" aria-labelledby="rest-certificates-title">
+            <h2 id="rest-certificates-title">Certificates from REST API</h2>
+            <p id="certificates-status" class="certificates-status" role="status">Enable JavaScript to load certificates.</p>
+            <div id="certificates-list" class="detail-grid certificates-list"></div>
+            <button class="theme-toggle certificates-retry" type="button" id="certificates-retry" hidden>Try again</button>
         </section>
         <a class="back-link" href="index.html">← Back to home</a>
     </main>

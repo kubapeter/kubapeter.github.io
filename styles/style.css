@@ -378,6 +378,47 @@ button:focus-visible {
     font-weight: 700;
 }
 
+.certificates-status {
+    margin-block: 1rem;
+}
+
+.certificates-list:empty {
+    display: none;
+}
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.certificate-logo {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.certificate-details {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
+    gap: 0.45rem 1rem;
+    margin: 0 0 1.25rem;
+}
+
+.certificate-details dt {
+    font-weight: 700;
+}
+
+.certificate-details dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.certificate-card .hero-actions {
+    margin-top: auto;
+}
+
 .release-retry {
     margin-left: 1rem;
 }
