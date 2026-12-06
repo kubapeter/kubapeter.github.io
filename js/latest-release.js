@@ -12,29 +12,33 @@ if (releaseStatus && releaseRetry) {
         const timeout = setTimeout(() => controller.abort(), 15000);
 
         try {
-            const response = await fetch("https://api.github.com/repos/spring-projects/spring-boot/releases/latest", {
+            const response = await fetch("http://localhost:8080/api/version", {
                 signal: controller.signal,
                 credentials: "omit"
             });
 
             if (!response.ok) {
-                throw new Error(`GitHub API returned HTTP ${response.status}`);
+                throw new Error(`API returned HTTP ${response.status}`);
             }
 
             const release = await response.json();
             if (typeof release.tag_name !== "string" || !release.tag_name.trim()) {
-                throw new Error("GitHub API returned an invalid release");
+                throw new Error("API returned an invalid release");
             }
 
-            releaseStatus.textContent = `Latest release: ${release.tag_name}`;
+            addValuesToHtml(release);
         } catch (error) {
-            console.error("Could not load the latest Spring Boot release:", error);
-            releaseStatus.textContent = "The latest release could not be loaded. Please try again.";
+            console.error("Could not load the version number:", error);
+            releaseStatus.textContent = "The version number could not be loaded. Please try again.";
             releaseRetry.hidden = false;
         } finally {
             clearTimeout(timeout);
         }
     };
+
+    const addValuesToHtml = release => {
+        releaseStatus.textContent = `Latest version: ${release.tag_name}`;
+    }
 
     releaseRetry.addEventListener("click", loadLatestRelease);
     loadLatestRelease();
