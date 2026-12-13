@@ -372,12 +372,6 @@ button:focus-visible {
     color: var(--color-muted);
 }
 
-.detail-card .release-status {
-    margin-block: 1rem;
-    color: var(--color-text);
-    font-weight: 700;
-}
-
 .certificates-status {
     margin-block: 1rem;
 }
@@ -417,10 +411,6 @@ button:focus-visible {
 
 .certificate-card .hero-actions {
     margin-top: auto;
-}
-
-.release-retry {
-    margin-left: 1rem;
 }
 
 .tag-list {
