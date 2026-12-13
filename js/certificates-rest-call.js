@@ -14,7 +14,8 @@ if (certificatesStatus && certificatesList && certificatesRetry) {
         const timeout = setTimeout(() => controller.abort(), 15000);
 
         try {
-            const response = await fetch("http://localhost:8080/api/certificates", {
+            //const response = await fetch("http://localhost:8080/api/certificates", { // for local development
+            const response = await fetch("https://kubapeter-github-io-backend.onrender.com/api/certificates", {
                 signal: controller.signal,
                 credentials: "omit"
             });
