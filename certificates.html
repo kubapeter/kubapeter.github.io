@@ -32,22 +32,23 @@
             <h1>Certificates</h1>
             <p class="lead">A record of completed courses and verified credentials.</p>
         </section>
-        <section class="detail-grid" aria-label="Certificates">
-            <article class="detail-card">
-                <p class="eyebrow">Coursera Specialization</p>
-                <h2>Statistical Analysis with R for Public Health</h2>
-                <p>Issued by Imperial College London · Completed August 2026</p>
-                <div class="hero-actions">
-                    <a class="button button-primary" href="https://www.coursera.org/account/accomplishments/specialization/936ACR6A8FBF" target="_blank" rel="noopener noreferrer">View digital certificate <span aria-hidden="true">↗</span></a>
-                    <a class="text-link" href="https://www.coursera.org/organizations/university-of-szeged/specializations/statistical-analysis-r-public-health" target="_blank" rel="noopener noreferrer">View specialization <span aria-hidden="true">↗</span></a>
-                </div>
-            </article>
-        </section>
         <section class="section" aria-labelledby="rest-certificates-title">
-            <h2 id="rest-certificates-title">Certificates from REST API</h2>
             <p id="certificates-status" class="certificates-status" role="status">Enable JavaScript to load certificates.</p>
             <div id="certificates-list" class="detail-grid certificates-list"></div>
             <button class="theme-toggle certificates-retry" type="button" id="certificates-retry" hidden>Try again</button>
+            <template id="certificate-card-template">
+                <article class="detail-card certificate-card">
+                    <div class="certificate-heading">
+                        <div class="certificate-heading-copy">
+                            <p class="eyebrow">Coursera Specialization</p>
+                            <h2 data-certificate-title></h2>
+                        </div>
+                        <img class="issuer-logo" alt="" loading="lazy">
+                    </div>
+                    <p data-certificate-summary></p>
+                    <div class="hero-actions" data-certificate-actions></div>
+                </article>
+            </template>
         </section>
         <a class="back-link" href="index.html">← Back to home</a>
     </main>

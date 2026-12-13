@@ -380,37 +380,39 @@ button:focus-visible {
     display: none;
 }
 
+.certificates-list:not(:empty) {
+    grid-template-columns: 1fr;
+}
+
 .certificate-card {
     display: flex;
     flex-direction: column;
 }
 
-.certificate-logo {
+.certificate-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+}
+
+.certificate-heading-copy {
+    min-width: 0;
+}
+
+.certificate-heading .eyebrow {
+    margin-bottom: 0.4rem;
+}
+
+.certificate-heading h2 {
+    margin: 0;
+}
+
+.issuer-logo {
+    flex: 0 0 4rem;
     width: 4rem;
     height: 4rem;
     object-fit: contain;
-    margin-bottom: 1rem;
-}
-
-.certificate-details {
-    display: grid;
-    grid-template-columns: minmax(7rem, 0.35fr) minmax(0, 1fr);
-    gap: 0.45rem 1rem;
-    margin: 0 0 1.25rem;
-}
-
-.certificate-details dt {
-    font-weight: 700;
-}
-
-.certificate-details dd {
-    min-width: 0;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.certificate-card .hero-actions {
-    margin-top: auto;
 }
 
 .tag-list {

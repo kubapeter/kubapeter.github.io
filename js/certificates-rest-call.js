@@ -3,8 +3,9 @@
 const certificatesStatus = document.querySelector("#certificates-status");
 const certificatesList = document.querySelector("#certificates-list");
 const certificatesRetry = document.querySelector("#certificates-retry");
+const certificateCardTemplate = document.querySelector("#certificate-card-template");
 
-if (certificatesStatus && certificatesList && certificatesRetry) {
+if (certificatesStatus && certificatesList && certificatesRetry && certificateCardTemplate) {
     const loadLatestCertificates = async () => {
         certificatesStatus.textContent = "Loading the certificates…";
         certificatesList.replaceChildren();
@@ -50,43 +51,23 @@ if (certificatesStatus && certificatesList && certificatesRetry) {
         certificatesStatus.textContent = `${certificates.length} certificate${certificates.length === 1 ? "" : "s"} loaded.`;
 
         certificates.forEach(certificate => {
-            const card = document.createElement("article");
-            card.className = "detail-card certificate-card";
+            const card = certificateCardTemplate.content.firstElementChild.cloneNode(true);
+            const logo = card.querySelector(".issuer-logo");
+            const title = card.querySelector("[data-certificate-title]");
+            const summary = card.querySelector("[data-certificate-summary]");
+            const actions = card.querySelector("[data-certificate-actions]");
 
             if (certificate.issuerLogoUrl) {
-                const logo = document.createElement("img");
-                logo.className = "certificate-logo";
-                logo.src = certificate.issuerLogoUrl;
+                logo.src = certificate.issuerLogoUrl.replace(/^http:/, "https:");
                 logo.alt = `${certificate.issuer ?? "Issuer"} logo`;
-                logo.loading = "lazy";
-                card.append(logo);
+            } else {
+                logo.remove();
             }
 
-            const title = document.createElement("h2");
             title.textContent = certificate.title ?? "Untitled certificate";
-            card.append(title);
-
-            const details = document.createElement("dl");
-            details.className = "certificate-details";
-
-            const addDetail = (label, value) => {
-                const term = document.createElement("dt");
-                term.textContent = label;
-                const description = document.createElement("dd");
-                description.textContent = value;
-                details.append(term, description);
-            };
-
-            addDetail("Title", certificate.title ?? "N/A");
-            addDetail("Issuer", certificate.issuer ?? "N/A");
-            addDetail("Completion date", certificate.completionDate ?? "N/A");
-
-            card.append(details);
+            summary.textContent = `Issued by ${certificate.issuer ?? "N/A"} · Completed ${formatCompletionDate(certificate.completionDate)}`;
 
             if (certificate.certificateUrl || certificate.courseUrl) {
-                const actions = document.createElement("div");
-                actions.className = "hero-actions";
-
                 if (certificate.certificateUrl) {
                     const certificateLink = document.createElement("a");
                     certificateLink.className = "button button-primary";
@@ -94,6 +75,10 @@ if (certificatesStatus && certificatesList && certificatesRetry) {
                     certificateLink.textContent = "View digital certificate";
                     certificateLink.target = "_blank";
                     certificateLink.rel = "noopener noreferrer";
+                    const certificateArrow = document.createElement("span");
+                    certificateArrow.setAttribute("aria-hidden", "true");
+                    certificateArrow.textContent = "↗";
+                    certificateLink.append(" ", certificateArrow);
                     actions.append(certificateLink);
                 }
 
@@ -104,14 +89,48 @@ if (certificatesStatus && certificatesList && certificatesRetry) {
                     courseLink.textContent = "View course";
                     courseLink.target = "_blank";
                     courseLink.rel = "noopener noreferrer";
+                    const courseArrow = document.createElement("span");
+                    courseArrow.setAttribute("aria-hidden", "true");
+                    courseArrow.textContent = "↗";
+                    courseLink.append(" ", courseArrow);
                     actions.append(courseLink);
                 }
 
                 card.append(actions);
+            } else {
+                actions.remove();
             }
 
             certificatesList.append(card);
         });
+    };
+
+    const formatCompletionDate = value => {
+        if (typeof value !== "string") {
+            return "N/A";
+        }
+
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) {
+            return "N/A";
+        }
+
+        const [, yearValue, monthValue, dayValue] = match;
+        const year = Number(yearValue);
+        const month = Number(monthValue);
+        const day = Number(dayValue);
+        const date = new Date(Date.UTC(year, month - 1, day));
+
+        if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+            return "N/A";
+        }
+
+        return new Intl.DateTimeFormat("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC"
+        }).format(date);
     };
 
     certificatesRetry.addEventListener("click", loadLatestCertificates);
