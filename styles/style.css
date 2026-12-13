@@ -412,6 +412,9 @@ button:focus-visible {
     flex: 0 0 4rem;
     width: 4rem;
     height: 4rem;
+    padding: 0.4rem;
+    border-radius: 0.4rem;
+    background: #fff;
     object-fit: contain;
 }
 
